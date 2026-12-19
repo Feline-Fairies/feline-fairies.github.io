@@ -29,10 +29,9 @@
   },
   "contact": {
     "name": "Contact Form",
-    "embedUrl": "",
-    "directUrl": "",
-    "directLabel": "",
-    "ariaLabel": "Feline Fairies contact form",
-    "placeholderText": "Contact Jotform will be connected here."
+    "embedUrl": "https://form.jotform.com/263526778921065",
+    "directUrl": "https://form.jotform.com/263526778921065",
+    "directLabel": "Open the contact form in a new tab",
+    "ariaLabel": "Feline Fairies contact form"
   }
 }

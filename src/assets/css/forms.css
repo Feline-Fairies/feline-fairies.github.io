@@ -1687,3 +1687,7 @@
   }
 
 }
+/* Let the Contact form resize to its actual content height */
+.contact-layout .embed-shell iframe {
+  min-height: 0;
+}
