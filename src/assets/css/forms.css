@@ -1691,3 +1691,37 @@
 .contact-layout .embed-shell iframe {
   min-height: 0;
 }
+/* Align the Contact sidebar with the form panel on desktop */
+@media (min-width: 821px) {
+  .contact-layout__grid {
+    column-gap: 70px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .contact-form-column {
+    display: contents;
+  }
+
+  .contact-form-heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .contact-layout__grid > .contact-form-column > .embed-shell {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 24px;
+  }
+
+  .contact-layout__grid > .contact-form-column > .embed-fallback {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .contact-layout__grid > .contact-links {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 24px;
+  }
+}

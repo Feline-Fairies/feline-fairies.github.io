@@ -8,11 +8,8 @@ pageStyles:
   - /assets/css/forms.css
 ---
 
-
 <section class="contact-open">
-
   <div class="shell">
-
     <p class="eyebrow">
       Contact Feline Fairies
     </p>
@@ -24,27 +21,23 @@ pageStyles:
     <p>
       Have a general question? Send a message below. For adoption, fostering, volunteering, or surrender requests, the direct links can help your information reach the right process.
     </p>
-
   </div>
-
 </section>
 
-
-
 <section class="contact-layout">
-
   <div class="shell contact-layout__grid">
 
-    <div>
+    <div class="contact-form-column">
 
-      <p class="eyebrow">
-        Send a message
-      </p>
+      <div class="contact-form-heading">
+        <p class="eyebrow">
+          Send a message
+        </p>
 
-      <h2>
-        How can we help?
-      </h2>
-
+        <h2>
+          How can we help?
+        </h2>
+      </div>
 
       {% set formConfig = forms.contact %}
       {% set formSize = "compact" %}
@@ -52,9 +45,7 @@ pageStyles:
 
     </div>
 
-
     <aside class="contact-links">
-
       <h3>
         Find the right place
       </h3>
@@ -82,9 +73,7 @@ pageStyles:
       <a href="/donate/">
         Support the rescue
       </a>
-
     </aside>
 
   </div>
-
 </section>
