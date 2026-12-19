@@ -6,7 +6,6 @@
     "directLabel": "Open the application in a new tab",
     "ariaLabel": "Feline Fairies adoption application"
   },
-
   "foster": {
     "name": "Foster Application",
     "embedUrl": "https://form.jotform.com/220908119311044",
@@ -14,16 +13,13 @@
     "directLabel": "Open the foster application in a new tab",
     "ariaLabel": "Feline Fairies foster application"
   },
-
   "volunteer": {
     "name": "Volunteer Application",
-    "embedUrl": "",
-    "directUrl": "",
-    "directLabel": "",
-    "ariaLabel": "Feline Fairies volunteer application",
-    "placeholderText": "Volunteer Jotform will be connected here."
+    "embedUrl": "https://form.jotform.com/263526015198156",
+    "directUrl": "https://form.jotform.com/263526015198156",
+    "directLabel": "Open the volunteer application in a new tab",
+    "ariaLabel": "Feline Fairies volunteer application"
   },
-
   "surrender": {
     "name": "Surrender Request",
     "embedUrl": "https://form.jotform.com/220105320438037",
@@ -31,7 +27,6 @@
     "directLabel": "Open the surrender form in a new tab",
     "ariaLabel": "Feline Fairies surrender request form"
   },
-
   "contact": {
     "name": "Contact Form",
     "embedUrl": "",
