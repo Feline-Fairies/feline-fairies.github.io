@@ -520,34 +520,6 @@
 }
 
 
-.form-prelude::after {
-
-  content:
-    "✦";
-
-  display:
-    block;
-
-  width:
-    min(
-      calc(100% - 80px),
-      var(--shell-width)
-    );
-
-  margin:
-    24px
-    auto
-    0;
-
-  color:
-    var(--coral);
-
-  font-size:
-    36px;
-
-}
-
-
 .quick-notes {
 
   padding:
