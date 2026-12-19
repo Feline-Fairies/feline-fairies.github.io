@@ -19,7 +19,6 @@
       }
     ]
   },
-
   "listing": {
     "eyebrow": "Current listings",
     "title": "Meet the cats.",
@@ -27,7 +26,6 @@
     "fallbackBefore": "Having trouble viewing the listings?",
     "fallbackLabel": "Open adoptable cats in a new tab"
   },
-
   "process": {
     "eyebrow": "How adoption works",
     "title": "Three steps toward hello.",
@@ -53,7 +51,6 @@
       "url": "/adopt/adoption-application/"
     }
   },
-
   "successfulAdoptions": {
     "title": "Successful Adoptions",
     "text": "A few happy beginnings, shared by the cats and people who found each other.",
@@ -96,11 +93,11 @@
       }
     ]
   },
-
   "notes": {
     "eyebrow": "Good to know",
     "title": "A thoughtful match takes a little conversation.",
     "items": [
+      "Adoption fees range from $175–$300 per cat.",
       "Applicants must be at least 18 years old.",
       "Some bonded cats need to be adopted together; their listing will explain this.",
       "If a cat is adopted before we connect, your application can still help us find another match.",

@@ -1,13 +1,6 @@
 <!doctype html>
-
 <html lang="en">
-
 <head>
-
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
-
   <meta charset="utf-8">
 
   <meta
@@ -15,75 +8,140 @@
     content="width=device-width, initial-scale=1"
   >
 
-  <meta
-    name="theme-color"
-    content="#123b45"
+  <meta name="theme-color" content="#123b45">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="32x32"
+    href="/assets/favicon-32.png"
+  >
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="/assets/favicon-180.png"
   >
 
-
-  <title>
-    {% if seoTitle %}
-      {{ seoTitle }}
-    {% elif title %}
-      {{ title }} | {{ site.name }}
-    {% else %}
-      {{ site.name }}
-    {% endif %}
-  </title>
-
-
-  {% if description %}
-
-    <meta
-      name="description"
-      content="{{ description }}"
-    >
-
+  {% if seoTitle %}
+    {% set resolvedTitle = seoTitle %}
+  {% elif title %}
+    {% set resolvedTitle = title ~ " | " ~ site.name %}
+  {% else %}
+    {% set resolvedTitle = site.name %}
   {% endif %}
 
+  {% set canonicalUrl = site.url ~ page.url %}
+
+  {% set resolvedSocialImage = site.url ~ "/assets/images/feline-fairies-logo-web.webp" %}
+  {% set resolvedSocialImageAlt = site.name ~ " winged-cat logo" %}
+
+  {% if socialImage %}
+    {% if socialImage.indexOf("https://") == 0 %}
+      {% set resolvedSocialImage = socialImage %}
+    {% else %}
+      {% set resolvedSocialImage = site.url ~ socialImage %}
+    {% endif %}
+  {% endif %}
+
+  {% if socialImageAlt %}
+    {% set resolvedSocialImageAlt = socialImageAlt %}
+  {% endif %}
+
+  <title>{{ resolvedTitle | escape }}</title>
+
+  {% if description %}
+    <meta
+      name="description"
+      content="{{ description | escape }}"
+    >
+  {% endif %}
 
   <link
     rel="canonical"
-    href="{{ site.url }}{{ page.url }}"
+    href="{{ canonicalUrl | escape }}"
   >
 
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta
+    property="og:site_name"
+    content="{{ site.name | escape }}"
+  >
+  <meta
+    property="og:title"
+    content="{{ resolvedTitle | escape }}"
+  >
+  <meta
+    property="og:url"
+    content="{{ canonicalUrl | escape }}"
+  >
+
+  {% if description %}
+    <meta
+      property="og:description"
+      content="{{ description | escape }}"
+    >
+  {% endif %}
+
+  <meta
+    property="og:image"
+    content="{{ resolvedSocialImage | escape }}"
+  >
+  <meta
+    property="og:image:alt"
+    content="{{ resolvedSocialImageAlt | escape }}"
+  >
+
+  <meta name="twitter:card" content="summary">
+  <meta
+    name="twitter:title"
+    content="{{ resolvedTitle | escape }}"
+  >
+
+  {% if description %}
+    <meta
+      name="twitter:description"
+      content="{{ description | escape }}"
+    >
+  {% endif %}
+
+  <meta
+    name="twitter:image"
+    content="{{ resolvedSocialImage | escape }}"
+  >
+  <meta
+    name="twitter:image:alt"
+    content="{{ resolvedSocialImageAlt | escape }}"
+  >
 
   <link
     rel="preconnect"
     href="https://fonts.googleapis.com"
   >
-
   <link
     rel="preconnect"
     href="https://fonts.gstatic.com"
     crossorigin
   >
-
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-
 
   <link
     rel="stylesheet"
     href="/assets/css/foundation.css"
   >
 
-
   {% if pageStyles %}
-
     {% for stylesheet in pageStyles %}
-
       <link
         rel="stylesheet"
-        href="{{ stylesheet }}"
+        href="{{ stylesheet | escape }}"
       >
-
     {% endfor %}
-
   {% endif %}
-
 
   <link
     rel="stylesheet"
@@ -93,40 +151,20 @@
   {% include "components/structured-data.njk" %}
 </head>
 
-
 <body>
-
-  <a
-    class="skip-link"
-    href="#main-content"
-  >
+  <a class="skip-link" href="#main-content">
     Skip to main content
   </a>
 
-
   {% include "components/announcement-bar.njk" %}
-
   {% include "components/header.njk" %}
 
-
-  <main
-    id="main-content"
-    tabindex="-1"
-  >
-
+  <main id="main-content" tabindex="-1">
     {{ content | safe }}
-
   </main>
-
 
   {% include "components/footer.njk" %}
 
-
-  <script
-    src="/assets/js/site.js"
-    defer
-  ></script>
-
+  <script src="/assets/js/site.js" defer></script>
 </body>
-
 </html>

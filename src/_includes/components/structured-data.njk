@@ -1,64 +1,48 @@
 {% if page.url == "/" %}
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "{{ site.url }}/#organization",
-
-      "name": "{{ site.name }}",
-      "legalName": "{{ site.legalName }}",
-
-      "url": "{{ site.url }}/",
-
+      "@id": {{ (site.url ~ "/#organization") | dump | safe }},
+      "name": {{ site.name | dump | safe }},
+      "legalName": {{ site.legalName | dump | safe }},
+      "url": {{ (site.url ~ "/") | dump | safe }},
       "logo": {
         "@type": "ImageObject",
-        "url": "{{ site.url }}/assets/images/feline-fairies-logo-web.webp"
+        "url": {{ (site.url ~ "/assets/images/feline-fairies-logo-web.webp") | dump | safe }}
       },
-
       "description": "Feline Fairies is a foster-based cat rescue in St. Augustine, Florida.",
-
-      "telephone": "{{ site.phoneHref | replace('tel:', '') }}",
-
-      "taxID": "{{ site.ein }}",
-
+      "telephone": {{ (site.phoneHref | replace("tel:", "")) | dump | safe }},
+      "taxID": {{ site.ein | dump | safe }},
       "nonprofitStatus": "https://schema.org/Nonprofit501c3",
-
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "{{ site.city }}",
-        "addressRegion": "{{ site.state }}",
+        "addressLocality": {{ site.city | dump | safe }},
+        "addressRegion": {{ site.state | dump | safe }},
         "addressCountry": "US"
       },
-
       "areaServed": {
         "@type": "City",
         "name": "St. Augustine"
       },
-
       "sameAs": [
-        {% for social in site.social %}
-          "{{ social.url }}"{% if not loop.last %},{% endif %}
+        {% for key, profile in site.social %}
+          {{ profile.url | dump | safe }}{% if not loop.last %},{% endif %}
         {% endfor %}
       ]
     },
-
     {
       "@type": "WebSite",
-      "@id": "{{ site.url }}/#website",
-
-      "url": "{{ site.url }}/",
-
-      "name": "{{ site.name }}",
-
+      "@id": {{ (site.url ~ "/#website") | dump | safe }},
+      "url": {{ (site.url ~ "/") | dump | safe }},
+      "name": {{ site.name | dump | safe }},
       "publisher": {
-        "@id": "{{ site.url }}/#organization"
+        "@id": {{ (site.url ~ "/#organization") | dump | safe }}
       }
     }
   ]
 }
 </script>
-
 {% endif %}
