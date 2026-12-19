@@ -2144,3 +2144,30 @@
   }
 
 }
+
+/* ========================================
+   Footer Logo: Very Narrow Screens
+======================================== */
+
+@media (max-width: 360px) {
+
+  .footer-brand {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .footer-brand img {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 50px;
+  }
+
+  .footer-brand .wordmark {
+    min-width: 0;
+  }
+
+  .footer-brand .wordmark span {
+    white-space: normal;
+  }
+
+}
