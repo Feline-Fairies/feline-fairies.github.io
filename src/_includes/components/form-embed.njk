@@ -1,48 +1,56 @@
 <div
   class="embed-shell{% if formSize %} embed-shell--{{ formSize }}{% endif %}"
 >
-
   {% if formConfig.embedUrl %}
 
     <iframe
-      src="{{ formConfig.embedUrl }}"
-      title="{{ formConfig.ariaLabel }}"
+      id="JotFormIFrame"
+      src="{{ formConfig.embedUrl | escape }}"
+      title="{{ formConfig.ariaLabel | escape }}"
       loading="lazy"
       allow="camera; microphone; autoplay; encrypted-media"
+      style="width: 100%; max-width: 100%; border: 0;"
     ></iframe>
+
+    <script
+      src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"
+    ></script>
+
+    <script>
+      if (typeof window.jotformEmbedHandler === "function") {
+        window.jotformEmbedHandler(
+          "#JotFormIFrame",
+          "https://form.jotform.com/"
+        );
+      }
+    </script>
 
   {% else %}
 
     <div
       class="jotform-placeholder{% if formSize %} jotform-placeholder--{{ formSize }}{% endif %}"
       role="region"
-      aria-label="{{ formConfig.ariaLabel }}"
+      aria-label="{{ formConfig.ariaLabel | escape }}"
     >
-
       <span>
         {{ formConfig.placeholderText }}
       </span>
-
     </div>
 
   {% endif %}
-
 </div>
-
 
 {% if formConfig.directUrl %}
 
   <p class="embed-fallback">
-
     <a
-      href="{{ formConfig.directUrl }}"
+      href="{{ formConfig.directUrl | escape }}"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="{{ formConfig.directLabel }} (opens in a new tab)"
+      aria-label="{{ formConfig.directLabel | escape }} (opens in a new tab)"
     >
       {{ formConfig.directLabel }}
     </a>
-
   </p>
 
 {% endif %}
